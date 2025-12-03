@@ -67,7 +67,3 @@ This is a robust backend boilerplate built with Python and FastAPI, designed for
 - `main.py`: Entry point for the application.
 - `alembic/`: Database migration scripts.
 - `docker-compose.yml`: Docker configuration for services.
-
-## 🧪 Testing
-
-(Add instructions for running tests if applicable, e.g., `pytest`)
