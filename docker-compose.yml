@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: saas_python_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: saas_python_db
+    ports:
+      - "5434:5432" # <-- Porta 5434!
+    volumes:
+      - postgres_python_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 5s
+      retries: 5
+
+  redis:
+    image: redis:alpine
+    container_name: saas_python_redis
+    ports:
+      - "6380:6379" # Porta 6380!
+
+volumes:
+  postgres_python_data:
